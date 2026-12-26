@@ -49,9 +49,9 @@ for field, options in categorical_options.items():
     
 if st.button("Predict"):
 
-    api_url = os.getenv(
+    api_url = st.secrets.get(
         "API_URL",
-        "http://127.0.0.1:8000/predict"
+        os.getenv("API_URL", "http://127.0.0.1:8000/predict")
     )
 
     try:
